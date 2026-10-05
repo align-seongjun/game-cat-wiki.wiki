@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-10-05 20:35 기준_
+_2026-10-05 20:50 기준_
 
 - **Phase 1** — 완료(에이전트 QA 기준, 사용자 수동 플레이 확인은 아직). [계획](game-cat-plan-phase-1)
-- **Phase 2** — 진행 중. 이슈 #1·#2 완료(`718855f`·`e542e7b`), #3 구현 완료·실입력 확인 대기(`ea69dd4`·`366cf54`, 브랜치 `feature/cat-character-assets`). Quaternius Animal Pack Vol.2 고양이 + Idle/Walk/Run(Walking 2배속)/Jump/Squeeze 상태. #5 거울 구현 완료(`1defada`, 동쪽 벽). #6 런타임 생성 레벨을 씬에 베이크 완료(`c3f7eed`, `LevelBootstrap` 제거, 골든 패스 통과). #7 이동 컨트롤러 상태머신 재작성(motion-lab 참조) 구현 완료(`5087131` 폴더 Cat/Room/Game 분리, `2e72b5d` 컨트롤러·상태 클래스, 걷기 2.5/달리기 5.0 u/s). 걷기·달리기 템포는 사용자 실입력으로 확인, 점프·코요테 자동 검증은 대기. [계획](game-cat-plan-phase-2)
-- **다음**: #7 점프·코요테 Play 자동 검증(Unity 포커스 필요, `inputSource`로 구동), 점프·틈 통과 실입력 확인(발 미끄러짐은 클립 보폭 한계 — 달리기 클립은 #4 에셋 결정과 함께)(Unity 포커스 상태에서 달리기·점프·틈 통과, 거울로 전신·애니메이션 확인), 이슈 #4(비주얼/사운드 방향), 위키 ADR(1인칭+전신 렌더링, ADR-003 대체: 씬 베이크)·architecture/glossary/Phase 1 계획의 LevelBootstrap 서술 갱신·PR
+- **Phase 2** — 진행 중. 이슈 #1·#2 완료(`718855f`·`e542e7b`), #3 구현 완료·실입력 확인 대기(`ea69dd4`·`366cf54`, 브랜치 `feature/cat-character-assets`). Quaternius Animal Pack Vol.2 고양이 + Idle/Walk/Run(Walking 2배속)/Jump/Squeeze 상태. #5 거울 구현 완료(`1defada`, 동쪽 벽). #6 런타임 생성 레벨을 씬에 베이크 완료(`c3f7eed`, `LevelBootstrap` 제거, 골든 패스 통과). #7 이동 컨트롤러 상태머신 재작성(motion-lab 참조) 구현 완료(`5087131` 폴더 Cat/Room/Game 분리, `2e72b5d` 컨트롤러·상태 클래스, 걷기 2.5/달리기 5.0 u/s). 걷기·달리기 템포는 사용자 실입력으로 확인, Play 자동 검증 통과(걷기 2.5·달리기 5.0 수렴, 정지 0.21s, 점프 체공 0.60s·정점 약 0.83, 턱에서 0.21s 뒤 낙하·코요테 안 점프 수락). [계획](game-cat-plan-phase-2)
+- **다음**: 점프·틈 통과 실입력 확인(코요테 이후 점프 거부는 자동 재검증 대기 — 로직상 Airborne엔 점프 없음), 점프 정점이 0.9 대신 0.83인 이유 확인(필요 시 jumpSpeed 조정)(발 미끄러짐은 클립 보폭 한계 — 달리기 클립은 #4 에셋 결정과 함께)(Unity 포커스 상태에서 달리기·점프·틈 통과, 거울로 전신·애니메이션 확인), 이슈 #4(비주얼/사운드 방향), 위키 ADR(1인칭+전신 렌더링, ADR-003 대체: 씬 베이크)·architecture/glossary/Phase 1 계획의 LevelBootstrap 서술 갱신·PR
 
 ---
 
@@ -60,3 +60,4 @@ _2026-10-05 20:35 기준_
 | 2026-10-05 20:10 | Phase 2 #6: LevelBootstrap이 Play 때 코드로 만들던 방·소품·거울·플레이어를 에디터 씬에 베이크하고 클래스 제거(에디터에서 Hierarchy 확인·수정 가능). ADR-003 대체·관련 문서 갱신은 후속 | `c3f7eed`, [#6](https://github.com/align-seongjun/game-cat-unity/issues/6) |
 | 2026-10-05 20:25 | Phase 2 #7 일부: 스크립트 11개를 Cat/Room/Game 폴더로 분리(내용 변경 없음, GUID 유지). 상태머신 컨트롤러는 검증 전이라 미커밋 | `5087131`, [#7](https://github.com/align-seongjun/game-cat-unity/issues/7) |
 | 2026-10-05 20:35 | Phase 2 #7: 이동 컨트롤러를 Locomotion/Airborne 상태머신으로 재작성(가속·감속, 실제 속도 기반 애니메이션, 코요테 0.2s, 공중 가속 조향, `inputSource` 이음새). 걷기 2.5/달리기 5.0 u/s·클립 ×6/×10, 템포는 사용자 실입력 확인. 점프·코요테 자동 검증은 미실시 | `2e72b5d`, [#7](https://github.com/align-seongjun/game-cat-unity/issues/7) |
+| 2026-10-05 20:50 | Phase 2 #7 검증: `inputSource`로 Play 자동 구동 — 속도 수렴·정지·점프·턱 낙하·코요테 점프 통과. 코요테 이후 점프 거부는 검증 스크립트 설계 오류(1.2m 낙하가 0.35s라 이미 착지)로 재검증 대기 | `2e72b5d`, [#7](https://github.com/align-seongjun/game-cat-unity/issues/7) |
