@@ -17,7 +17,7 @@
 
 | 리스크 | 내용 | 대응 |
 |---|---|---|
-| 절차적 레벨 생성이 6방 규모에서도 유지 가능한가 | [ADR-003](adr-003-절차적-레벨-부트스트랩) 미결 항목 — 코드 한 파일이 비대해질 수 있음 | Phase 3 착수 시 씬 에디터 배치 전환 여부 재검토 |
+| 방이 늘어도 씬 하나로 유지 가능한가 | [ADR-005](adr-005-레벨을-씬에-베이크)로 레벨은 씬에 저장됨 — 방 6개를 한 씬에 두면 diff·편집이 무거워질 수 있음 | Phase 3 착수 시 방 단위 씬/프리팹 분리 여부 결정 |
 | 멀티플레이 네트워킹 방식 미정 | P2P vs 서버, 플랫폼 타겟 모두 미결([요구사항](game-cat-requirements#전체-개요모드-구조)) | Phase 4 착수 시 확정 |
 | 고양이 캐릭터 에셋의 리깅이 커스텀 액션(등반·좁은 틈 축소)과 맞는가 | 기존 CharacterController 기반 로직(높이 축소 등)과 에셋의 애니메이션 리그가 충돌할 수 있음 | Phase 2에서 에셋 선정 시 검증 |
 
@@ -26,8 +26,8 @@
 ```
 game-cat-unity/
   Assets/
-    Scripts/         # 게임플레이 코드 (LevelBootstrap, CatController 등)
-    Scenes/           # CasualSolo.unity — Bootstrap 컴포넌트만 존재
+    Scripts/         # 게임플레이 코드 (Cat/·Room/·Game/ 폴더)
+    Scenes/           # CasualSolo.unity — 방·소품·플레이어가 저장된 오브젝트
     Models/<카테고리>/ # Blender 제작 FBX (Furniture 등)
     Plugins/NuGet/    # Unity MCP 패키지 의존성
   Packages/manifest.json  # com.ivanmurzak.unity.mcp (OpenUPM)

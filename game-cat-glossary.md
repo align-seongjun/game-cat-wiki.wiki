@@ -21,6 +21,9 @@
 
 | 용어 | 설명 |
 |------|------|
-| LevelBootstrap | 씬 로드 시 방의 모든 오브젝트를 코드로 생성하는 컴포넌트. [ADR-003](adr-003-절차적-레벨-부트스트랩) |
+| LevelBootstrap | (제거됨) Play 때 방의 오브젝트를 코드로 생성하던 컴포넌트. 지금은 씬에 저장돼 있다. [ADR-005](adr-005-레벨을-씬에-베이크) |
 | Unity MCP | `com.ivanmurzak.unity.mcp` — Claude Code가 Unity 에디터에 직접 접속해 씬 조작·스크립트 실행이 가능하게 하는 MCP 서버. [ADR-002](adr-002-unity-mcp-로컬-연결) |
 | NarrowGapVolume | 좁은 틈(캣플랩 등) 트리거 컴포넌트 — 진입 시 CharacterController 높이를 축소한다. |
+| PlayerBody | 고양이 비주얼이 올라가 있는 레이어(8). 시점 카메라(`CatEye`)에서는 빠지고 거울 반사 카메라만 그린다. [ADR-007](adr-007-1인칭-카메라-본체-숨김과-벽-충돌) |
+| inputSource | `CatController`의 교체 가능한 입력 공급자(`Func<CatInput>`). null이면 키보드. Play 모드 자동 검증에 쓴다. [ADR-006](adr-006-이동-컨트롤러-상태머신과-속도-체계) |
+| 코요테 타임 | 바닥을 벗어난 뒤에도 점프가 허용되는 짧은 유예(0.2초). [ADR-006](adr-006-이동-컨트롤러-상태머신과-속도-체계) |
