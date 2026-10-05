@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-10-05 18:55 기준_
+_2026-10-05 19:30 기준_
 
 - **Phase 1** — 완료(에이전트 QA 기준, 사용자 수동 플레이 확인은 아직). [계획](game-cat-plan-phase-1)
-- **Phase 2** — 진행 중. 이슈 #1·#2 완료: Quaternius Animal Pack Vol.2 고양이 임포트(`718855f`)·플레이어에 전신 모델 부착(`e542e7b`, 브랜치 `feature/cat-character-assets`). [계획](game-cat-plan-phase-2)
-- **다음**: 이슈 #3 — 이동 애니메이션 상태 전환 연결(Idle/Walking 루프 설정, Run/Jump/Squeeze 클립 제작)
+- **Phase 2** — 진행 중. 이슈 #1·#2 완료(`718855f`·`e542e7b`), #3 구현 완료·실입력 확인 대기(`ea69dd4`·`366cf54`, 브랜치 `feature/cat-character-assets`). Quaternius Animal Pack Vol.2 고양이 + Idle/Walk/Run(Walking 2배속)/Jump/Squeeze 상태. [계획](game-cat-plan-phase-2)
+- **다음**: 실제 키 입력 플레이 확인(Unity 포커스 상태에서 달리기·점프·틈 통과), 이슈 #4(비주얼/사운드 방향), 위키 ADR(1인칭+전신 렌더링)·PR
 
 ---
 
@@ -55,3 +55,4 @@ _2026-10-05 18:55 기준_
 | 2026-09-24 22:50 | Phase 0~1 소급 작성(코드가 위키보다 먼저 나간 순서 위반을 이 시점에 바로잡음), 요구사항·아키텍처·ADR 4건·가이드라인·Phase 0~4 계획 작성 | [game-cat-plan](game-cat-plan) |
 | 2026-10-05 18:43 | Phase 2 #1: Quaternius Animal Pack Vol.2 고양이 모델 채택·임포트 | `718855f`, [#1](https://github.com/align-seongjun/game-cat-unity/issues/1) |
 | 2026-10-05 18:55 | Phase 2 #2: 1인칭 유지 + 전신 모델 렌더링(멀티플레이 대비), 카메라는 머리 안쪽, 콜라이더는 캡슐 유지 | `e542e7b`, [#2](https://github.com/align-seongjun/game-cat-unity/issues/2) |
+| 2026-10-05 19:30 | Phase 2 #3: 속도 블렌드(Idle/Walk/Run)와 Jump/Squeeze 상태 연결. Jump·Squeeze는 2본 풀이로 만든 정적 자세(임시 품질), 상태머신만 검증하고 실입력 경로는 미확인 | `ea69dd4`, `366cf54`, [#3](https://github.com/align-seongjun/game-cat-unity/issues/3) |
