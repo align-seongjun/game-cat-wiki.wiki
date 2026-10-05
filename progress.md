@@ -8,11 +8,11 @@
 
 ## 현재 상태
 
-_2026-10-05 20:10 기준_
+_2026-10-05 20:25 기준_
 
 - **Phase 1** — 완료(에이전트 QA 기준, 사용자 수동 플레이 확인은 아직). [계획](game-cat-plan-phase-1)
-- **Phase 2** — 진행 중. 이슈 #1·#2 완료(`718855f`·`e542e7b`), #3 구현 완료·실입력 확인 대기(`ea69dd4`·`366cf54`, 브랜치 `feature/cat-character-assets`). Quaternius Animal Pack Vol.2 고양이 + Idle/Walk/Run(Walking 2배속)/Jump/Squeeze 상태. #5 거울 구현 완료(`1defada`, 동쪽 벽). #6 런타임 생성 레벨을 씬에 베이크 완료(`c3f7eed`, `LevelBootstrap` 제거, 골든 패스 통과). [계획](game-cat-plan-phase-2)
-- **다음**: 발 애니메이션 속도 불일치 해결(Walking 클립 발 속도 약 0.27 u/s vs 이동 3·6 u/s — 이동 속도를 몸 크기에 맞출지 사용자 결정 대기), 실제 키 입력 플레이 확인(Unity 포커스 상태에서 달리기·점프·틈 통과, 거울로 전신·애니메이션 확인), 이슈 #4(비주얼/사운드 방향), 위키 ADR(1인칭+전신 렌더링, ADR-003 대체: 씬 베이크)·architecture/glossary/Phase 1 계획의 LevelBootstrap 서술 갱신·PR
+- **Phase 2** — 진행 중. 이슈 #1·#2 완료(`718855f`·`e542e7b`), #3 구현 완료·실입력 확인 대기(`ea69dd4`·`366cf54`, 브랜치 `feature/cat-character-assets`). Quaternius Animal Pack Vol.2 고양이 + Idle/Walk/Run(Walking 2배속)/Jump/Squeeze 상태. #5 거울 구현 완료(`1defada`, 동쪽 벽). #6 런타임 생성 레벨을 씬에 베이크 완료(`c3f7eed`, `LevelBootstrap` 제거, 골든 패스 통과). #7 이동 컨트롤러 상태머신 재작성(motion-lab 참조) 진행 중 — 스크립트 폴더 Cat/Room/Game 분리 완료(`5087131`), 컨트롤러 코드는 작성·컴파일 통과, Play 자동 검증·실입력 확인 대기(미커밋). [계획](game-cat-plan-phase-2)
+- **다음**: #7 Play 자동 검증(Unity 포커스 필요 — 이동·점프·코요테) 후 커밋, 걷기 1.5/달리기 3.0 u/s·클립 ×4/×8 템포 실입력 확인(발 약 72% 미끄러짐은 타협값), 실제 키 입력 플레이 확인(Unity 포커스 상태에서 달리기·점프·틈 통과, 거울로 전신·애니메이션 확인), 이슈 #4(비주얼/사운드 방향), 위키 ADR(1인칭+전신 렌더링, ADR-003 대체: 씬 베이크)·architecture/glossary/Phase 1 계획의 LevelBootstrap 서술 갱신·PR
 
 ---
 
@@ -58,3 +58,4 @@ _2026-10-05 20:10 기준_
 | 2026-10-05 19:30 | Phase 2 #3: 속도 블렌드(Idle/Walk/Run)와 Jump/Squeeze 상태 연결. Jump·Squeeze는 2본 풀이로 만든 정적 자세(임시 품질), 상태머신만 검증하고 실입력 경로는 미확인 | `ea69dd4`, `366cf54`, [#3](https://github.com/align-seongjun/game-cat-unity/issues/3) |
 | 2026-10-05 19:45 | Phase 2 #5: 전신 확인용 벽 거울(반사 카메라 + 스크린 공간 셰이더) 추가, 동쪽 벽 z=-1.5. 방향 정면에서는 고양이가 가는 윤곽으로 보여 비스듬히 서야 몸이 보임 | `1defada`, [#5](https://github.com/align-seongjun/game-cat-unity/issues/5) |
 | 2026-10-05 20:10 | Phase 2 #6: LevelBootstrap이 Play 때 코드로 만들던 방·소품·거울·플레이어를 에디터 씬에 베이크하고 클래스 제거(에디터에서 Hierarchy 확인·수정 가능). ADR-003 대체·관련 문서 갱신은 후속 | `c3f7eed`, [#6](https://github.com/align-seongjun/game-cat-unity/issues/6) |
+| 2026-10-05 20:25 | Phase 2 #7 일부: 스크립트 11개를 Cat/Room/Game 폴더로 분리(내용 변경 없음, GUID 유지). 상태머신 컨트롤러는 검증 전이라 미커밋 | `5087131`, [#7](https://github.com/align-seongjun/game-cat-unity/issues/7) |
