@@ -8,7 +8,7 @@
 
 ## 현재 상태
 
-_2026-10-09 기준_
+_2026-10-11 기준_
 
 - **Phase 1** — 완료(에이전트 QA 기준, 사용자 수동 플레이 확인은 아직). [계획](game-cat-plan-phase-1)
 - **Phase 2** — 진행 중. PR #10 병합 완료(`ce02237`, #1·#2·#5·#6·#7 종료). 남은 이슈: #3(실입력 확인)·#4(비주얼/사운드 방향)·#8(점프 정점)·#9(소파 옆 부작용). 앉기 키 작업은 `feature/crouch-key`에서 진행 중이다. [계획](game-cat-plan-phase-2)
@@ -17,6 +17,7 @@ _2026-10-09 기준_
   - #7: 이동 컨트롤러 상태머신(`2e72b5d`, 걷기 2.5/달리기 5.0 u/s, [ADR-006](adr-006-이동-컨트롤러-상태머신과-속도-체계)), 스크립트 폴더 분리(`5087131`), 소파 아래 통과·눈 높이(`fa951e0`), 카메라 벽 충돌(`c5460cb`), 본체 숨김(`a6774d1`, [ADR-007](adr-007-1인칭-카메라-본체-숨김과-벽-충돌)). Play 자동 검증 통과.
 - **완료 — 앉기(Crouch) 키·Input System 전환**: PR [#14](https://github.com/align-seongjun/game-cat-unity/pull/14) 병합(`e7b71c4`, #9·#11·#12 종료). 0~4단계 모두 QA PASS, 실제 키보드 C 조작은 사용자가 확인했다([ADR-008](adr-008-앉기-키-도입과-가구-밑-자동-엎드림-폐지)·[ADR-009](adr-009-입력을-input-system-패키지로-전환)). 앉은 점프로 소파에 올라탈 수 있으나 앉지 않아도 오를 수 있어 허용, 점프 배율은 인스펙터에서 조정한다.
   - 작업 환경 개선(별도 세션): AgentDesk 개선안(산출물 유실 방어·단계별 QA 게이트·변경 파일 자동 목록 등)을 `agentdesk-artifacts/20261005-231034/handoff-agentdesk-improvements.md`로 정리했다. 이전 개선(호출 분할·진행 가시성·타임아웃)은 반영돼 있다.
+- **진행 중 — #13 앉은 채 단차 넘기**: `feature/crouch-step`에서 앉은 자세 `stepOffset`을 머리 위 여유에 따라 동적으로 조절(`125cb8f`)하고 `crouchstep` 하네스 시나리오 추가(`302c9dc`). 개발 측정은 통과했고 1단계 QA 호출 중이며, QA PASS 뒤 C키 실입력 확인이 남았다.
 - **다음**: 남은 Phase 2 이슈 [#13](https://github.com/align-seongjun/game-cat-unity/issues/13)(앉은 채 단차 넘기, 앉은 `stepOffset` 0.02 한계 — 요구사항 문답부터)·#8(점프 정점 0.85 vs 0.9)·#3(실입력 확인)·#4(비주얼/사운드 방향). 열린 이슈가 있어 마일스톤은 닫지 않았다. 에디터 밖에서 씬 YAML을 고치면 Unity가 낡은 씬을 들고 있으니 디스크에서 다시 연다.
 
 ---
@@ -96,3 +97,4 @@ _2026-10-09 기준_
 | 2026-10-09 19:20 | Phase 2 #11: 4단계 호출 2/2 — 소파 밑 착지 height 0.480 유지·저천장(1.0) 앉은 점프 정점 0.4300(`CollisionFlags.Above`)·벽 상단 3.000. 앉은 점프로 소파 좌석에 올라탐(착지 y 1.103) — 배율/차단 여부는 의뢰인 판단 항목(개발 측정, QA 전) | `f6a9007`, [#11](https://github.com/align-seongjun/game-cat-unity/issues/11) |
 | 2026-10-09 19:40 | Phase 2 #11: 4단계 QA PASS — 서서 정점 0.8500·앉은 1.9500·공중 0.480·착지 후 0.017s 내 0.800·소파 밑 착지 0.480 유지·저천장 정점 0.4300. PM이 ceiling 재실행해 일치 확인. 앉은 점프 소파 등반은 사용자 판단으로 허용 | `f6a9007`, [#11](https://github.com/align-seongjun/game-cat-unity/issues/11) |
 | 2026-10-09 21:00 | Phase 2: 앉기 키(#11)·Input System 전환(#12)·소파 옆 자세(#9) PR #14 병합, 3개 이슈 종료 | `e7b71c4`, [PR #14](https://github.com/align-seongjun/game-cat-unity/pull/14) |
+| 2026-10-11 18:55 | Phase 2 #13: 앉은 `stepOffset` 동적 조절 + `crouchstep` 시나리오. 개발 측정 `crouchstep`·`sofa`·`ceiling` 통과(소파 밑 0.030→벗어나면 0.300, crouch-pass stall 0.100s), QA 전 | `125cb8f`, `302c9dc`, [#13](https://github.com/align-seongjun/game-cat-unity/issues/13) |
