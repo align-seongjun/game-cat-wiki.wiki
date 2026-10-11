@@ -18,7 +18,7 @@ _2026-10-11 기준_
 - **완료 — 앉기(Crouch) 키·Input System 전환**: PR [#14](https://github.com/align-seongjun/game-cat-unity/pull/14) 병합(`e7b71c4`, #9·#11·#12 종료). 0~4단계 모두 QA PASS, 실제 키보드 C 조작은 사용자가 확인했다([ADR-008](adr-008-앉기-키-도입과-가구-밑-자동-엎드림-폐지)·[ADR-009](adr-009-입력을-input-system-패키지로-전환)). 앉은 점프로 소파에 올라탈 수 있으나 앉지 않아도 오를 수 있어 허용, 점프 배율은 인스펙터에서 조정한다.
   - 작업 환경 개선(별도 세션): AgentDesk 개선안(산출물 유실 방어·단계별 QA 게이트·변경 파일 자동 목록 등)을 `agentdesk-artifacts/20261005-231034/handoff-agentdesk-improvements.md`로 정리했다. 이전 개선(호출 분할·진행 가시성·타임아웃)은 반영돼 있다.
 - **완료 — #13 앉은 채 단차 넘기**: `feature/crouch-step`에서 앉은 자세 `stepOffset`을 머리 위 여유에 따라 동적으로 조절(`125cb8f`)하고 `crouchstep` 하네스 시나리오 추가(`302c9dc`). 1단계 QA PASS(PM 표본 재실행 일치). 사용자 C키 실입력 확인 완료, PR [#15](https://github.com/align-seongjun/game-cat-unity/pull/15) 병합(`adeb2fd`, #13 종료).
-- **다음**: 남은 Phase 2 이슈 #8(점프 정점 0.83 vs 0.9, P2 버그)·#3(실입력 확인)·#4(비주얼/사운드 방향). 열린 이슈가 있어 마일스톤은 닫지 않았다. 에디터 밖에서 씬 YAML을 고치면 Unity가 낡은 씬을 들고 있으니 디스크에서 다시 연다.
+- **다음**: 남은 Phase 2 이슈 #8(점프 정점 — 원인은 이산화 오차로 판명, 수치 유지·ADR-006에 기록, 이슈 종료 대기)·#3(실입력 확인)·#4(비주얼/사운드 방향). 열린 이슈가 있어 마일스톤은 닫지 않았다. 에디터 밖에서 씬 YAML을 고치면 Unity가 낡은 씬을 들고 있으니 디스크에서 다시 연다.
 
 ---
 
@@ -101,3 +101,4 @@ _2026-10-11 기준_
 | 2026-10-11 19:50 | Phase 2 #13: 1단계 QA PASS — crouchstep climb z 0.6056·stall 0.100s, transition stepOffset 소파 밑 0.030→벗어나면 0.300·z 4.7056, sofa/ceiling 회귀 없음. PM이 crouchstep 재실행해 일치 확인. C키 실입력 확인 대기 | `125cb8f`, `302c9dc`, [#13](https://github.com/align-seongjun/game-cat-unity/issues/13) |
 | 2026-10-11 20:10 | Phase 2 #13: C키 실입력 확인 완료, PR #15 생성(병합 대기) | [PR #15](https://github.com/align-seongjun/game-cat-unity/pull/15) |
 | 2026-10-11 20:30 | Phase 2 #13: PR #15 병합, 이슈 종료 | `adeb2fd`, [PR #15](https://github.com/align-seongjun/game-cat-unity/pull/15) |
+| 2026-10-11 20:50 | Phase 2 #8: 점프 정점 0.85의 원인은 코드 오차가 아닌 고정 dt semi-implicit Euler 이산화 오차로 판명(모델 0.8500·1.9500 = 실측). 코드·수치 미변경, QA PASS, ADR-006에 기록 | [ADR-006](adr-006-이동-컨트롤러-상태머신과-속도-체계), [#8](https://github.com/align-seongjun/game-cat-unity/issues/8) |
