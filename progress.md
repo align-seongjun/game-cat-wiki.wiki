@@ -17,7 +17,7 @@ _2026-10-11 기준_
   - #7: 이동 컨트롤러 상태머신(`2e72b5d`, 걷기 2.5/달리기 5.0 u/s, [ADR-006](adr-006-이동-컨트롤러-상태머신과-속도-체계)), 스크립트 폴더 분리(`5087131`), 소파 아래 통과·눈 높이(`fa951e0`), 카메라 벽 충돌(`c5460cb`), 본체 숨김(`a6774d1`, [ADR-007](adr-007-1인칭-카메라-본체-숨김과-벽-충돌)). Play 자동 검증 통과.
 - **완료 — 앉기(Crouch) 키·Input System 전환**: PR [#14](https://github.com/align-seongjun/game-cat-unity/pull/14) 병합(`e7b71c4`, #9·#11·#12 종료). 0~4단계 모두 QA PASS, 실제 키보드 C 조작은 사용자가 확인했다([ADR-008](adr-008-앉기-키-도입과-가구-밑-자동-엎드림-폐지)·[ADR-009](adr-009-입력을-input-system-패키지로-전환)). 앉은 점프로 소파에 올라탈 수 있으나 앉지 않아도 오를 수 있어 허용, 점프 배율은 인스펙터에서 조정한다.
   - 작업 환경 개선(별도 세션): AgentDesk 개선안(산출물 유실 방어·단계별 QA 게이트·변경 파일 자동 목록 등)을 `agentdesk-artifacts/20261005-231034/handoff-agentdesk-improvements.md`로 정리했다. 이전 개선(호출 분할·진행 가시성·타임아웃)은 반영돼 있다.
-- **진행 중 — #13 앉은 채 단차 넘기**: `feature/crouch-step`에서 앉은 자세 `stepOffset`을 머리 위 여유에 따라 동적으로 조절(`125cb8f`)하고 `crouchstep` 하네스 시나리오 추가(`302c9dc`). 1단계 QA PASS(PM 표본 재실행 일치). 남은 것은 사용자의 C키 실입력 확인이다.
+- **진행 중 — #13 앉은 채 단차 넘기**: `feature/crouch-step`에서 앉은 자세 `stepOffset`을 머리 위 여유에 따라 동적으로 조절(`125cb8f`)하고 `crouchstep` 하네스 시나리오 추가(`302c9dc`). 1단계 QA PASS(PM 표본 재실행 일치). 사용자 C키 실입력 확인 완료, PR [#15](https://github.com/align-seongjun/game-cat-unity/pull/15) 병합 대기.
 - **다음**: 남은 Phase 2 이슈 [#13](https://github.com/align-seongjun/game-cat-unity/issues/13)(앉은 채 단차 넘기, 앉은 `stepOffset` 0.02 한계 — 요구사항 문답부터)·#8(점프 정점 0.85 vs 0.9)·#3(실입력 확인)·#4(비주얼/사운드 방향). 열린 이슈가 있어 마일스톤은 닫지 않았다. 에디터 밖에서 씬 YAML을 고치면 Unity가 낡은 씬을 들고 있으니 디스크에서 다시 연다.
 
 ---
@@ -99,3 +99,4 @@ _2026-10-11 기준_
 | 2026-10-09 21:00 | Phase 2: 앉기 키(#11)·Input System 전환(#12)·소파 옆 자세(#9) PR #14 병합, 3개 이슈 종료 | `e7b71c4`, [PR #14](https://github.com/align-seongjun/game-cat-unity/pull/14) |
 | 2026-10-11 18:55 | Phase 2 #13: 앉은 `stepOffset` 동적 조절 + `crouchstep` 시나리오. 개발 측정 `crouchstep`·`sofa`·`ceiling` 통과(소파 밑 0.030→벗어나면 0.300, crouch-pass stall 0.100s), QA 전 | `125cb8f`, `302c9dc`, [#13](https://github.com/align-seongjun/game-cat-unity/issues/13) |
 | 2026-10-11 19:50 | Phase 2 #13: 1단계 QA PASS — crouchstep climb z 0.6056·stall 0.100s, transition stepOffset 소파 밑 0.030→벗어나면 0.300·z 4.7056, sofa/ceiling 회귀 없음. PM이 crouchstep 재실행해 일치 확인. C키 실입력 확인 대기 | `125cb8f`, `302c9dc`, [#13](https://github.com/align-seongjun/game-cat-unity/issues/13) |
+| 2026-10-11 20:10 | Phase 2 #13: C키 실입력 확인 완료, PR #15 생성(병합 대기) | [PR #15](https://github.com/align-seongjun/game-cat-unity/pull/15) |
