@@ -18,7 +18,7 @@ _2026-10-11 기준_
 - **완료 — 앉기(Crouch) 키·Input System 전환**: PR [#14](https://github.com/align-seongjun/game-cat-unity/pull/14) 병합(`e7b71c4`, #9·#11·#12 종료). 0~4단계 모두 QA PASS, 실제 키보드 C 조작은 사용자가 확인했다([ADR-008](adr-008-앉기-키-도입과-가구-밑-자동-엎드림-폐지)·[ADR-009](adr-009-입력을-input-system-패키지로-전환)). 앉은 점프로 소파에 올라탈 수 있으나 앉지 않아도 오를 수 있어 허용, 점프 배율은 인스펙터에서 조정한다.
   - 작업 환경 개선(별도 세션): AgentDesk 개선안(산출물 유실 방어·단계별 QA 게이트·변경 파일 자동 목록 등)을 `agentdesk-artifacts/20261005-231034/handoff-agentdesk-improvements.md`로 정리했다. 이전 개선(호출 분할·진행 가시성·타임아웃)은 반영돼 있다.
 - **완료 — #13 앉은 채 단차 넘기**: `feature/crouch-step`에서 앉은 자세 `stepOffset`을 머리 위 여유에 따라 동적으로 조절(`125cb8f`)하고 `crouchstep` 하네스 시나리오 추가(`302c9dc`). 1단계 QA PASS(PM 표본 재실행 일치). 사용자 C키 실입력 확인 완료, PR [#15](https://github.com/align-seongjun/game-cat-unity/pull/15) 병합(`adeb2fd`, #13 종료).
-- **다음**: Phase 2.5(튜토리얼 맵 완성) — 계획 문서의 미결 항목(방 구성·연결 방식·씬 구조)을 확정한 뒤 이슈·마일스톤을 만든다. [계획](game-cat-plan-phase-2-5) #3은 실입력 확인까지 끝나 이슈를 열어 둔 채 두었다. 열린 이슈가 있어 마일스톤은 닫지 않았다. 에디터 밖에서 씬 YAML을 고치면 Unity가 낡은 씬을 들고 있으니 디스크에서 다시 연다.
+- **다음**: Phase 2.5(튜토리얼 맵 완성) 이슈 #20(방 구조: 주방·침실 벽·바닥·개구부)부터. 이어서 #16 침실·#17 주방 → #18 버티컬 루트·#19 회귀 확인. [계획](game-cat-plan-phase-2-5) #3은 실입력 확인까지 끝나 이슈를 열어 둔 채 두었다. 열린 이슈가 있어 마일스톤은 닫지 않았다. 에디터 밖에서 씬 YAML을 고치면 Unity가 낡은 씬을 들고 있으니 디스크에서 다시 연다.
 
 ---
 
@@ -29,7 +29,7 @@ _2026-10-11 기준_
 | [x] 2026-09-24 | [x] `dc668e2` 2026-09-24 | [ ] | 0 — 프로젝트 셋업 | [계획](game-cat-plan-phase-0) | |
 | [x] 2026-09-24 | [x] `ea8ae53` 2026-09-24 | [ ] | 1 — 캐주얼 솔로 모드 프로토타입 | [계획](game-cat-plan-phase-1) | QA 2회(초기 구현·가구 비주얼) 모두 PASS |
 | [x] 2026-09-24 | [x] 2026-10-14 | [ ] | 2 — 고양이 캐릭터 에셋 확보 | [계획](game-cat-plan-phase-2) | 이슈 전부 종료, 마일스톤 닫음 |
-| [x] 2026-10-14 | [ ] | [ ] | 2.5 — 튜토리얼 맵 완성 | [계획](game-cat-plan-phase-2-5) | 미결 항목 확정 전 |
+| [x] 2026-10-14 | [ ] | [ ] | 2.5 — 튜토리얼 맵 완성 | [계획](game-cat-plan-phase-2-5) | 계획 확정, 이슈 #16~#20 |
 | [x] 2026-09-24 | [ ] | [ ] | 3 — 추격전 모드 | [계획](game-cat-plan-phase-3) | |
 | [x] 2026-09-24 | [ ] | [ ] | 4 — 멀티플레이 | [계획](game-cat-plan-phase-4) | |
 
@@ -107,3 +107,4 @@ _2026-10-11 기준_
 | 2026-10-14 | Phase 2 #4: 아트 스타일(평면 텍스처 로우폴리)·사운드 폴더 규칙 확정, 가이드라인·요구사항 미결 표 반영(사운드 코드 슬롯은 만들지 않음) | [가이드라인](game-cat-development-guidelines#사운드-에셋-방침), [#4](https://github.com/align-seongjun/game-cat-unity/issues/4) |
 | 2026-10-14 | Phase 2 완료: #3·#4 종료, 마일스톤 닫음 | [#3](https://github.com/align-seongjun/game-cat-unity/issues/3), [#4](https://github.com/align-seongjun/game-cat-unity/issues/4) |
 | 2026-10-14 | Phase 2.5 계획 문서 초안 작성(튜토리얼 맵: 방 2~3개 확장). 미결 항목 확정 전이라 이슈·마일스톤 미생성 | [계획](game-cat-plan-phase-2-5) |
+| 2026-10-14 | Phase 2.5 계획 확정(거실+주방+침실, 개구부만, `CasualSolo` 확장)·레이아웃 추가, 마일스톤과 이슈 #16~#20 생성 | [계획](game-cat-plan-phase-2-5) |
