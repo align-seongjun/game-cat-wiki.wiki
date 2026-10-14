@@ -18,7 +18,7 @@ _2026-10-11 기준_
 - **완료 — 앉기(Crouch) 키·Input System 전환**: PR [#14](https://github.com/align-seongjun/game-cat-unity/pull/14) 병합(`e7b71c4`, #9·#11·#12 종료). 0~4단계 모두 QA PASS, 실제 키보드 C 조작은 사용자가 확인했다([ADR-008](adr-008-앉기-키-도입과-가구-밑-자동-엎드림-폐지)·[ADR-009](adr-009-입력을-input-system-패키지로-전환)). 앉은 점프로 소파에 올라탈 수 있으나 앉지 않아도 오를 수 있어 허용, 점프 배율은 인스펙터에서 조정한다.
   - 작업 환경 개선(별도 세션): AgentDesk 개선안(산출물 유실 방어·단계별 QA 게이트·변경 파일 자동 목록 등)을 `agentdesk-artifacts/20261005-231034/handoff-agentdesk-improvements.md`로 정리했다. 이전 개선(호출 분할·진행 가시성·타임아웃)은 반영돼 있다.
 - **완료 — #13 앉은 채 단차 넘기**: `feature/crouch-step`에서 앉은 자세 `stepOffset`을 머리 위 여유에 따라 동적으로 조절(`125cb8f`)하고 `crouchstep` 하네스 시나리오 추가(`302c9dc`). 1단계 QA PASS(PM 표본 재실행 일치). 사용자 C키 실입력 확인 완료, PR [#15](https://github.com/align-seongjun/game-cat-unity/pull/15) 병합(`adeb2fd`, #13 종료).
-- **다음**: Phase 2.5(튜토리얼 맵 완성) 이슈 #20(방 구조: 주방·침실 벽·바닥·개구부)부터. 이어서 #16 침실·#17 주방 → #18 버티컬 루트·#19 회귀 확인. [계획](game-cat-plan-phase-2-5) #3은 실입력 확인까지 끝나 이슈를 열어 둔 채 두었다. 열린 이슈가 있어 마일스톤은 닫지 않았다. 에디터 밖에서 씬 YAML을 고치면 Unity가 낡은 씬을 들고 있으니 디스크에서 다시 연다.
+- **다음**: Phase 2.5 이슈 #16 침실·#17 주방 오브젝트 → #18 버티컬 루트·#19 회귀 확인. #20(방 구조)은 `feature/tutorial-rooms`의 `3323944`에 구현됐고 PR은 Phase 완료 때 연다. **미확인**: 기존 골든 패스(하네스 시나리오) 회귀는 실행 수단이 없어 수치로 확인하지 못했다 — #19에서 다룬다. 이슈 #21(CatHarness.cs 분리 검토)이 열려 있다. [계획](game-cat-plan-phase-2-5) #3은 실입력 확인까지 끝나 이슈를 열어 둔 채 두었다. 열린 이슈가 있어 마일스톤은 닫지 않았다. 에디터 밖에서 씬 YAML을 고치면 Unity가 낡은 씬을 들고 있으니 디스크에서 다시 연다.
 
 ---
 
@@ -108,3 +108,4 @@ _2026-10-11 기준_
 | 2026-10-14 | Phase 2 완료: #3·#4 종료, 마일스톤 닫음 | [#3](https://github.com/align-seongjun/game-cat-unity/issues/3), [#4](https://github.com/align-seongjun/game-cat-unity/issues/4) |
 | 2026-10-14 | Phase 2.5 계획 문서 초안 작성(튜토리얼 맵: 방 2~3개 확장). 미결 항목 확정 전이라 이슈·마일스톤 미생성 | [계획](game-cat-plan-phase-2-5) |
 | 2026-10-14 | Phase 2.5 계획 확정(거실+주방+침실, 개구부만, `CasualSolo` 확장)·레이아웃 추가, 마일스톤과 이슈 #16~#20 생성 | [계획](game-cat-plan-phase-2-5) |
+| 2026-10-14 | Phase 2.5 #20: 주방·침실 구조물(바닥·벽·개구부·상인방·문턱) 구현(`3323944`, agentdesk run 20261014-184400). 정적 수치 QA PASS, 사용자 직접 조작으로 왕복·밝기 확인. 하네스 수치·기존 골든 패스 회귀는 미확인 | [#20](https://github.com/align-seongjun/game-cat-unity/issues/20), [#21](https://github.com/align-seongjun/game-cat-unity/issues/21) |
