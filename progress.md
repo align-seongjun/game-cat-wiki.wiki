@@ -11,14 +11,14 @@
 _2026-10-11 기준_
 
 - **Phase 1** — 완료(에이전트 QA 기준, 사용자 수동 플레이 확인은 아직). [계획](game-cat-plan-phase-1)
-- **Phase 2** — 진행 중. PR #10 병합 완료(`ce02237`, #1·#2·#5·#6·#7 종료). 남은 이슈: #4(비주얼/사운드 방향). 앉기 키 작업은 `feature/crouch-key`에서 진행 중이다. [계획](game-cat-plan-phase-2)
+- **Phase 2** — 진행 중. PR #10 병합 완료(`ce02237`, #1·#2·#5·#6·#7 종료). 남은 이슈: #4(방향 확정·문서 반영 완료, 이슈는 Phase 2 PR에서 처리). 앉기 키 작업은 `feature/crouch-key`에서 진행 중이다. [계획](game-cat-plan-phase-2)
   - 이슈 #1·#2: 완료(`718855f`·`e542e7b`). #5: 거울(`1defada`). #3: 속도 블렌드와 Jump/Squeeze 상태(`ea69dd4`·`366cf54`, 사용자 실입력 확인 완료 2026-10-14).
   - #6: 레벨을 씬에 베이크하고 `LevelBootstrap` 제거(`c3f7eed`, [ADR-005](adr-005-레벨을-씬에-베이크)).
   - #7: 이동 컨트롤러 상태머신(`2e72b5d`, 걷기 2.5/달리기 5.0 u/s, [ADR-006](adr-006-이동-컨트롤러-상태머신과-속도-체계)), 스크립트 폴더 분리(`5087131`), 소파 아래 통과·눈 높이(`fa951e0`), 카메라 벽 충돌(`c5460cb`), 본체 숨김(`a6774d1`, [ADR-007](adr-007-1인칭-카메라-본체-숨김과-벽-충돌)). Play 자동 검증 통과.
 - **완료 — 앉기(Crouch) 키·Input System 전환**: PR [#14](https://github.com/align-seongjun/game-cat-unity/pull/14) 병합(`e7b71c4`, #9·#11·#12 종료). 0~4단계 모두 QA PASS, 실제 키보드 C 조작은 사용자가 확인했다([ADR-008](adr-008-앉기-키-도입과-가구-밑-자동-엎드림-폐지)·[ADR-009](adr-009-입력을-input-system-패키지로-전환)). 앉은 점프로 소파에 올라탈 수 있으나 앉지 않아도 오를 수 있어 허용, 점프 배율은 인스펙터에서 조정한다.
   - 작업 환경 개선(별도 세션): AgentDesk 개선안(산출물 유실 방어·단계별 QA 게이트·변경 파일 자동 목록 등)을 `agentdesk-artifacts/20261005-231034/handoff-agentdesk-improvements.md`로 정리했다. 이전 개선(호출 분할·진행 가시성·타임아웃)은 반영돼 있다.
 - **완료 — #13 앉은 채 단차 넘기**: `feature/crouch-step`에서 앉은 자세 `stepOffset`을 머리 위 여유에 따라 동적으로 조절(`125cb8f`)하고 `crouchstep` 하네스 시나리오 추가(`302c9dc`). 1단계 QA PASS(PM 표본 재실행 일치). 사용자 C키 실입력 확인 완료, PR [#15](https://github.com/align-seongjun/game-cat-unity/pull/15) 병합(`adeb2fd`, #13 종료).
-- **다음**: 남은 Phase 2 이슈 #4(비주얼/사운드 방향). #3은 실입력 확인까지 끝나 이슈를 열어 둔 채 두었다. 열린 이슈가 있어 마일스톤은 닫지 않았다. 에디터 밖에서 씬 YAML을 고치면 Unity가 낡은 씬을 들고 있으니 디스크에서 다시 연다.
+- **다음**: Phase 2 이슈는 모두 완료. 병합할 코드 변경이 없어 Phase 2 마무리(이슈·마일스톤 정리) 방식을 정한다. #3은 실입력 확인까지 끝나 이슈를 열어 둔 채 두었다. 열린 이슈가 있어 마일스톤은 닫지 않았다. 에디터 밖에서 씬 YAML을 고치면 Unity가 낡은 씬을 들고 있으니 디스크에서 다시 연다.
 
 ---
 
@@ -103,3 +103,4 @@ _2026-10-11 기준_
 | 2026-10-11 20:30 | Phase 2 #13: PR #15 병합, 이슈 종료 | `adeb2fd`, [PR #15](https://github.com/align-seongjun/game-cat-unity/pull/15) |
 | 2026-10-11 20:50 | Phase 2 #8: 점프 정점 0.85의 원인은 코드 오차가 아닌 고정 dt semi-implicit Euler 이산화 오차로 판명(모델 0.8500·1.9500 = 실측). 코드·수치 미변경, QA PASS, ADR-006에 기록 | [ADR-006](adr-006-이동-컨트롤러-상태머신과-속도-체계), [#8](https://github.com/align-seongjun/game-cat-unity/issues/8) |
 | 2026-10-14 | Phase 2 #3: 걷기/달리기/점프/틈 통과 애니메이션 전환을 사용자가 실입력으로 확인(정상 구동) | [#3](https://github.com/align-seongjun/game-cat-unity/issues/3) |
+| 2026-10-14 | Phase 2 #4: 아트 스타일(평면 텍스처 로우폴리)·사운드 폴더 규칙 확정, 가이드라인·요구사항 미결 표 반영(사운드 코드 슬롯은 만들지 않음) | [가이드라인](game-cat-development-guidelines#사운드-에셋-방침), [#4](https://github.com/align-seongjun/game-cat-unity/issues/4) |
