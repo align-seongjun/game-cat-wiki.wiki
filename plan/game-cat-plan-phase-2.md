@@ -12,7 +12,7 @@
 
 ## 작업 항목
 
-> 이 목록은 진행 추적기가 아님 — 이슈/[progress.md](progress) 참조
+> 이 목록은 진행 추적기가 아님 — 이슈/[outofdate.md](outofdate) 참조
 
 - Unity Asset Store에서 로우폴리 고양이 캐릭터 팩 후보 조사(무료/저가, 리깅·애니메이션 포함)
 - 후보를 `CharacterController` 기반 `CatController`(현재 캡슐 콜라이더, 틈 통과 시 높이 축소 0.8→0.32)와 맞춰볼 것 — 리그가 이 커스텀 스케일 변경과 충돌하지 않는지 확인

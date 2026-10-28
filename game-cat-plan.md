@@ -1,7 +1,7 @@
 # game-cat — 개발 계획
 
 > 최초 작성일: 2026-09-24
-> 현재 Phase는 [진행 상태](progress)가 알려준다.
+> 현재 Phase는 `current-state.md`(워크스페이스 루트)가 알려준다.
 
 ## Phase 목록
 

@@ -1,42 +1,7 @@
-# game-cat 진행 상태
+# 진행 기록 (보존용)
 
-> 현재 진행 상태를 스캔하는 **가벼운 인덱스**입니다 — 작업 완료 시 직접 갱신하는 가변 문서.
-> "왜/어떻게"는 커밋 메시지·ADR·계획 문서가 정본이고, 여기서는 링크로 유도만 합니다.
-> 한 항목 = 한 구절 + 링크. 타임스탬프는 분 단위(KST).
-
----
-
-## 현재 상태
-
-_2026-10-11 기준_
-
-- **Phase 1** — 완료(에이전트 QA 기준, 사용자 수동 플레이 확인은 아직). [계획](game-cat-plan-phase-1)
-- **Phase 2** — 완료(2026-10-14). 열린 이슈 없음, 마일스톤 닫음. [계획](game-cat-plan-phase-2)
-  - 이슈 #1·#2: 완료(`718855f`·`e542e7b`). #5: 거울(`1defada`). #3: 속도 블렌드와 Jump/Squeeze 상태(`ea69dd4`·`366cf54`, 사용자 실입력 확인 완료 2026-10-14).
-  - #6: 레벨을 씬에 베이크하고 `LevelBootstrap` 제거(`c3f7eed`, [ADR-005](adr-005-레벨을-씬에-베이크)).
-  - #7: 이동 컨트롤러 상태머신(`2e72b5d`, 걷기 2.5/달리기 5.0 u/s, [ADR-006](adr-006-이동-컨트롤러-상태머신과-속도-체계)), 스크립트 폴더 분리(`5087131`), 소파 아래 통과·눈 높이(`fa951e0`), 카메라 벽 충돌(`c5460cb`), 본체 숨김(`a6774d1`, [ADR-007](adr-007-1인칭-카메라-본체-숨김과-벽-충돌)). Play 자동 검증 통과.
-- **완료 — 앉기(Crouch) 키·Input System 전환**: PR [#14](https://github.com/align-seongjun/game-cat-unity/pull/14) 병합(`e7b71c4`, #9·#11·#12 종료). 0~4단계 모두 QA PASS, 실제 키보드 C 조작은 사용자가 확인했다([ADR-008](adr-008-앉기-키-도입과-가구-밑-자동-엎드림-폐지)·[ADR-009](adr-009-입력을-input-system-패키지로-전환)). 앉은 점프로 소파에 올라탈 수 있으나 앉지 않아도 오를 수 있어 허용, 점프 배율은 인스펙터에서 조정한다.
-  - 작업 환경 개선(별도 세션): AgentDesk 개선안(산출물 유실 방어·단계별 QA 게이트·변경 파일 자동 목록 등)을 `agentdesk-artifacts/20261005-231034/handoff-agentdesk-improvements.md`로 정리했다. 이전 개선(호출 분할·진행 가시성·타임아웃)은 반영돼 있다.
-- **완료 — #13 앉은 채 단차 넘기**: `feature/crouch-step`에서 앉은 자세 `stepOffset`을 머리 위 여유에 따라 동적으로 조절(`125cb8f`)하고 `crouchstep` 하네스 시나리오 추가(`302c9dc`). 1단계 QA PASS(PM 표본 재실행 일치). 사용자 C키 실입력 확인 완료, PR [#15](https://github.com/align-seongjun/game-cat-unity/pull/15) 병합(`adeb2fd`, #13 종료).
-- **다음**: Phase 2.5 이슈 #17 주방 오브젝트 → #18 버티컬 루트·#19 회귀 확인. 구현 완료(PR은 Phase 완료 때): #20 방 구조(`3323944`), #22 EditMode 테스트(`b2a2b63`·`64d03a2`, [ADR-010](adr-010-스크립트를-asmdef로-묶고-editmode-테스트를-도입)), #16 침실 오브젝트(`104a458`·`6c091ea`·`5cbdeed`, [ADR-011](adr-011-가구-손상을-조각-파괴가-아닌-텍스처-교체로-표현)). **#16 사람 확인(Play)**: 침대·화장대 긁기는 정상(오른쪽 버튼 5초 유지). **보류·미확인**: 화장대 위 소품은 가까이서 왼쪽 클릭이 무반응(눈높이 0.45m·화장대 0.8m, 이슈 #24로 이월), 침대 위 점프·침대 밑 통과(서서 막힘/앉아 통과)·침실 동선·조명 밝기는 회신이 없어 미확인, 기존 골든 패스 하네스 회귀도 수치 미확인(#19). 새 안건: #23 긁기 진행 표시, #24 소품 겨냥 불가, #21 CatHarness.cs 분리 검토. 사람 Play 확인 인계: [handoff-phase-2-5-play-checks](handoff-phase-2-5-play-checks).
-
----
-
-## Phase 진행 현황
-
-| 인지 | 대응 | 확인 | Phase | 계획 | 비고 |
-|------|------|------|-------|------|------|
-| [x] 2026-09-24 | [x] `dc668e2` 2026-09-24 | [ ] | 0 — 프로젝트 셋업 | [계획](game-cat-plan-phase-0) | |
-| [x] 2026-09-24 | [x] `ea8ae53` 2026-09-24 | [ ] | 1 — 캐주얼 솔로 모드 프로토타입 | [계획](game-cat-plan-phase-1) | QA 2회(초기 구현·가구 비주얼) 모두 PASS |
-| [x] 2026-09-24 | [x] 2026-10-14 | [ ] | 2 — 고양이 캐릭터 에셋 확보 | [계획](game-cat-plan-phase-2) | 이슈 전부 종료, 마일스톤 닫음 |
-| [x] 2026-10-14 | [ ] | [ ] | 2.5 — 튜토리얼 맵 완성 | [계획](game-cat-plan-phase-2-5) | 계획 확정, 이슈 #16~#20 |
-| [x] 2026-09-24 | [ ] | [ ] | 3 — 추격전 모드 | [계획](game-cat-plan-phase-3) | |
-| [x] 2026-09-24 | [ ] | [ ] | 4 — 멀티플레이 | [계획](game-cat-plan-phase-4) | |
-
-- **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
-- **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
-- **확인**: `[x] YYYY-MM-DD` — 사용자가 수동으로 동작 확인 완료
-- **계획**: 해당 Phase의 세부 작업 항목이 정의된 계획 문서 링크
+> 최초 작성일: 2026-09-24
+> 2026-10-29부터 이 파일에는 새 항목을 더하지 않는다. 새 진행 기록은 위키 `progress/`에 PR(독립 브랜치)별 파일(`<YYYY-MM-DD>-<이슈번호>-<slug>.md`)로 쓰고, 현재 상태는 워크스페이스 루트의 `current-state.md`(Git 미추적)에 있다.
 
 ---
 
@@ -111,3 +76,4 @@ _2026-10-11 기준_
 | 2026-10-14 | Phase 2.5 #20: 주방·침실 구조물(바닥·벽·개구부·상인방·문턱) 구현(`3323944`, agentdesk run 20261014-184400). 정적 수치 QA PASS, 사용자 직접 조작으로 왕복·밝기 확인. 하네스 수치·기존 골든 패스 회귀는 미확인 | [#20](https://github.com/align-seongjun/game-cat-unity/issues/20), [#21](https://github.com/align-seongjun/game-cat-unity/issues/21) |
 | 2026-10-14 | Phase 2.5 #22: EditMode 테스트 도입 — `Assets/Scripts`를 `GameCat.Runtime.asmdef`로 묶음, 점수 테스트 11개·씬 구조 테스트 48개(59/59 PASS), QA PASS. 사용자 Play 확인: 기본 조작 이상 없음, 콤보 리셋은 부분 확인. `tests-run` 락 사고 2회(Unity 재시작 2회) | `b2a2b63`, `64d03a2`, [ADR-010](adr-010-스크립트를-asmdef로-묶고-editmode-테스트를-도입), [#22](https://github.com/align-seongjun/game-cat-unity/issues/22) |
 | 2026-10-15 | Phase 2.5 #16: 침실 오브젝트(침대·화장대·소품·스탠드·빨래바구니)와 가구 손상 텍스처 교체 구현, EditMode 104/104·QA PASS(Codex 개발 역할 첫 적용). 사람 확인은 긁기만 정상 확인, 소품 겨냥 불가는 #24로 이월, 나머지 미확인. 도중 `tests-run` 락·씬 파일 외부 수정으로 Unity 재시작·reload 필요 | `6c091ea`, `5cbdeed`, [ADR-011](adr-011-가구-손상을-조각-파괴가-아닌-텍스처-교체로-표현), [#16](https://github.com/align-seongjun/game-cat-unity/issues/16), [#23](https://github.com/align-seongjun/game-cat-unity/issues/23), [#24](https://github.com/align-seongjun/game-cat-unity/issues/24) |
+| 2026-10-29 | 현재 상태·Phase 현황을 워크스페이스 루트 `current-state.md`로, 진행 기록을 `progress/` 파일 단위로 옮기고 이 파일은 보존용으로 전환 | agent-rules 문서 전략 |

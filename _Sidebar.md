@@ -1,7 +1,6 @@
 **[Home](Home)**
 
 ### 필독
-- [진행 상태](progress)
 - [Phase 0 — 프로젝트 셋업](game-cat-plan-phase-0)
 - [Phase 1 — 캐주얼 솔로 모드 프로토타입](game-cat-plan-phase-1)
 - [Phase 2 — 고양이 캐릭터 에셋 확보](game-cat-plan-phase-2)
@@ -18,5 +17,6 @@
 - [용어 사전](game-cat-glossary)
 
 ### 기록
+- [진행 기록](outofdate)
 - [패치노트](patch-notes)
 - [QA 체크리스트](qa-index)

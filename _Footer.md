@@ -1,1 +1,1 @@
-[Home](Home) · [진행 상태](progress) · [ADR](adr-index)
+[Home](Home) · [진행 기록](outofdate) · [ADR](adr-index)
