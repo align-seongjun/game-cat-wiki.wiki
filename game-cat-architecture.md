@@ -17,7 +17,7 @@ Unity 6000.6.2f1(Apple Silicon), 1인칭, PC 타겟 우선. 결정 이유는 [AD
 
 - **Unity MCP**: `com.ivanmurzak.unity.mcp` 0.93.0(OpenUPM). 플러그인 기본값은 `ai-game.dev` 클라우드 릴레이지만, 이 프로젝트는 **완전 로컬**로 전환해 사용한다(`localhost:26597`, streamableHttp, 인증 없음) — 씬/코드 데이터가 외부로 나가지 않고 OAuth도 불필요하다. 이유는 [ADR-002](adr-002-unity-mcp-로컬-연결).
   - 설정 파일: `game-cat-unity/.mcp.json`(프로젝트 루트, git 추적) + `UserSettings/AI-Game-Developer-Config.json`(로컬 전용, gitignore됨)
-  - agentdesk 파이프라인의 developer/qa 역할이 이 MCP로 Unity Editor에 직접 접속해 씬 조작·스크립트 실행·스크린샷·플레이모드 검증까지 수행한다(파일만 보고 코드를 짜는 게 아니라 실제로 구동해서 확인).
+  - 에이전트의 실행 검증은 코드 기반 유닛 테스트까지다. Play 조작·표시·효과·씬 연결은 사람이 확인한다. Unity MCP `tests-run(EditMode)`은 사용하지 않는다. [ADR-014](adr-014-검증을-코드-유닛-테스트와-사람-플레이-확인으로-분리) 참조.
 - **Blender MCP**: PM(오케스트레이션 세션)이 가구 등 소품을 로우폴리로 직접 모델링할 때 사용. 캐릭터(고양이) 리깅·애니메이션은 절차적 생성 품질이 낮아 에셋 스토어 소싱으로 방침을 잡았다([가이드라인](game-cat-development-guidelines#비주얼-애셋-제작-방침) 참조).
 
 ## 레벨 구성 방식(씬 베이크)
@@ -38,5 +38,11 @@ Unity 6000.6.2f1(Apple Silicon), 1인칭, PC 타겟 우선. 결정 이유는 [AD
 
 스크립트는 역할별 폴더로 나눈다: `Scripts/Cat/`(`CatController`, `CatMovementStates`, `CatInteraction`), `Scripts/Room/`(파손물·트리거·거울·리셋 버튼 등), `Scripts/Game/`(점수·HUD).
 
-- **이동**: `CatController`가 입력·시점·애니메이션 파라미터·좁은 틈 크기 변경을 맡고, 이동 규칙은 `LocomotionState`(가속·감속, 코요테 점프)와 `AirborneState`(가속 조향)가 맡는다. 입력은 `inputSource`로 교체할 수 있어 Play 모드 자동 검증에 쓴다. 걷기 2.5 / 달리기 5.0 u/s. 이유와 발 미끄러짐 한계는 [ADR-006](adr-006-이동-컨트롤러-상태머신과-속도-체계).
+- **이동**: `CatController`가 입력·시점·애니메이션 파라미터·좁은 틈 크기 변경을 맡고, 이동 규칙은 `LocomotionState`(가속·감속, 코요테 점프)와 `AirborneState`(가속 조향)가 맡는다. 입력은 `inputSource`로 교체할 수 있다. 과거 Play 모드 자동 검증에 사용했으며 현재 검증 범위는 ADR-014를 따른다. 걷기 2.5 / 달리기 5.0 u/s. 이유와 발 미끄러짐 한계는 [ADR-006](adr-006-이동-컨트롤러-상태머신과-속도-체계).
 - **카메라**: 눈은 머리 안쪽(몸 중심축 앞 0.25)에 있다. 고양이 비주얼은 `PlayerBody` 레이어라 시점 카메라에는 안 보이고 거울 반사 카메라만 그린다. 좁은 틈에서는 눈이 내려가고, 벽·물체에 닿으면 스피어캐스트로 안쪽으로 당겨진다. 이유는 [ADR-007](adr-007-1인칭-카메라-본체-숨김과-벽-충돌).
+
+## #28 전환 경계 (2026-11-06)
+
+`CasualSolo`는 폐기 예정이며 #25에서 삭제하고 기능 테스트 씬 `CatDen`을 구성한다. 위 씬 설명은 기존 구조 기록이다. #28은 씬을 수정하지 않고 영향을 기록한다.
+
+리셋 오브젝트 소속 컴포넌트가 파손 이벤트를 구독해 중복 요청을 합치고 다음 프레임에 한 번 `RoomManager.ResetAll()`을 호출한다. 고양이와 맵 관리자에 리셋 입력 코드를 두지 않는다. 자신을 포함한 상태는 복원하고 점수는 유지한다([ADR-013](adr-013-공통-체력과-파손-이벤트로-리셋을-처리)).

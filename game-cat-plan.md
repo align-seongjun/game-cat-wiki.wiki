@@ -10,7 +10,7 @@
 | 0 | [프로젝트 셋업](game-cat-plan-phase-0) | Unity 프로젝트 스캐폴드 + 로컬 Unity MCP 연결까지, 이후 Phase가 agentdesk(기획→개발→QA) 파이프라인으로 돌아갈 수 있는 상태 만들기 |
 | 1 | [캐주얼 솔로 모드 프로토타입](game-cat-plan-phase-1) | 3모드 중 캐주얼(주인 없음) 하나를 거실 1개 규모로 끝까지 플레이 가능하게 구현 |
 | 2 | [고양이 캐릭터 에셋 확보](game-cat-plan-phase-2) | 프리미티브 캡슐로 서 있는 플레이어를 실제 고양이 모델/애니메이션으로 교체 |
-| 2.5 | [튜토리얼 맵 완성](game-cat-plan-phase-2-5) | 거실 1개 캐주얼 씬을 방 2~3개와 지형·오브젝트를 갖춘 튜토리얼 맵으로 확장 |
+| 2.5 | [공통 공격·체력과 기능 테스트](game-cat-plan-phase-2-5) | #28 공통 공격·체력, #25 CatDen 기능 테스트 씬, #26 단일 공격 애니메이션 |
 | 3 | [추격전 모드](game-cat-plan-phase-3) | 주인 AI 추가, 맵을 6방 허브앤스포크로 확장 |
 | 4 | [멀티플레이](game-cat-plan-phase-4) | 주인을 AI에서 사람으로 교체, 네트워킹 |
 
@@ -28,7 +28,7 @@
 game-cat-unity/
   Assets/
     Scripts/         # 게임플레이 코드 (Cat/·Room/·Game/ 폴더)
-    Scenes/           # CasualSolo.unity — 방·소품·플레이어가 저장된 오브젝트
+    Scenes/           # CasualSolo.unity 폐기 예정; #25에서 CatDen 구성·기존 씬 삭제 예정
     Models/<카테고리>/ # Blender 제작 FBX (Furniture 등)
     Plugins/NuGet/    # Unity MCP 패키지 의존성
   Packages/manifest.json  # com.ivanmurzak.unity.mcp (OpenUPM)
