@@ -88,7 +88,7 @@
 
 ## Blender 대응과 관리 (2026-11-17)
 
-#26 담당자가 원본을 추적하기 위한 기록이다. 근거는 읽기 전용 조사 `.relay/artifacts/2026-11-10/001448-cat-den-3-development.md`(워크스페이스 기준)와 이번에 전달된 사용자 결정이다. 원본 분리와 관리 작업은 **#25에서 분리 실행하지 않고 #26으로 넘긴다**. 별도 Git 저장소를 만들지 않고 `game-cat-blend/`를 유지한다. 조사 보고서의 `Source/` 분리 경로는 제안일 뿐 확정 구조가 아니다.
+#26 담당자가 원본을 추적하기 위한 기록이다. 근거는 읽기 전용 조사 `.relay/artifacts/2026-11-10/001448-cat-den-3-development.md`(워크스페이스 기준), 아래 #26 조사 자료 및 2026-11-17 사용자 결정이다. 원본 분리와 관리 작업은 **#25에서 분리 실행하지 않고 #26으로 넘긴다**. 별도 Git 저장소를 만들지 않고 `game-cat-blend/`를 유지한다. 조사 보고서의 `Source/` 분리 경로는 제안일 뿐 확정 구조가 아니다.
 
 ### 원본 대응표
 
@@ -101,9 +101,50 @@
 | `Furniture/Remote.fbx` | `Untitled.blend` / `Remote` | 대응 추정 |
 | `Furniture/PictureFrame.fbx` | `Untitled.blend` / `PictureFrame` | 대응 추정 |
 | `Furniture/PlantPot.fbx` | `Untitled.blend` / `PlantPot` | 대응 추정 |
-| `Cat/Cat.fbx` | Quaternius `Blends/Cat.blend` 후보 | 원본 미확인. 전달된 유력 후보이나 미확정 |
+| `Cat/Cat.fbx` | `game-cat-assets/Animal Pack Vol.2 by @Quaternius/Blends/Cat.blend` | 유력(본 24개 대응). 이름·부모 구조 일치, 파일 단위 동일 원본 증명은 아님 |
 
-가구는 오브젝트·메시명과 재질이 대응하지만 내보내기 당시 원본 해시와 정점·UV 비교 자료가 없어 동일 원본이라고 단정하지 않는다. 조사한 `Untitled.blend`에는 Cat이 없다. Cat 후보의 정확한 위치와 원본 동일성은 #26에서 확인해야 한다. 각 가구 내부는 한 메시이며 부품 경계·UV·원점 적합성은 미확인이다. 무손실 자동 분리가 가능하다고 가정하지 않는다.
+가구는 오브젝트·메시명과 재질이 대응하지만 내보내기 당시 원본 해시와 정점·UV 비교 자료가 없어 동일 원본이라고 단정하지 않는다. 조사한 `Untitled.blend`에는 Cat이 없다. Cat 후보의 위치와 본 대응은 아래 #26 조사에서 보완했으며, 동일 원본이라는 증명은 아직 없다. 각 가구 내부는 한 메시이며 부품 경계·UV·원점 적합성은 미확인이다. 무손실 자동 분리가 가능하다고 가정하지 않는다.
+
+### #26 공격 애니메이션 1단계: 팩·리그 조사
+
+**근거와 관찰 범위(2026-11-17)**: 워크스페이스 기준 조사 보고서 `.relay/artifacts/2026-11-17/150456-cat-attack-anim-1-development.md`는 FBX·Unity 코드의 읽기 전용 조사다. 당시 `*_for_cli`는 실행 파일을 찾지 못해 `.blend` 내부 조사가 막혔다. 이후 메인 세션이 Blender 5.2.1을 배경 모드(`-b`, 저장 없음)로 직접 실행한 읽기 전용 관찰값을 전달했으며, 아래 `.blend` 관찰은 이 후속 근거다. 이 문서 호출에서 Blender나 Unity를 실행한 결과는 아니다.
+
+#### 관찰: 클립과 재활용 범위
+
+| 출처 | 관찰 | 채택·용도 |
+|---|---|---|
+| `Blends/Cat.blend` | Action은 `Idle`, `Walking` 두 개뿐. 각각 0~40프레임, fcurve 240개, 본 24개, fake user. fps 24 | 메시·리그·스키닝과 기존 이동 클립 재활용. Idle은 자세·복귀 참고, Walking은 이동 유지용이며 공격으로 직접 쓰지 않음 |
+| `Blends/Dog.blend`, `Blends/Wolf.blend` | 각각 `Idle`, `Walking` | 고양이 앞발 공격으로 재사용할 클립 없음 |
+| `Blends/Eagle.blend` | `Flying`, `Idle` | 고양이 앞발 공격으로 재사용할 클립 없음 |
+| `Blends/Piranha.blend` | `Bite`, `Swimming`. 본 9개 물고기 리그 | Bite는 타이밍 참고만 가능하며 Cat 앞발 리그에 직접 재사용 불가 |
+| Unity `Jump`, `Squeeze`, `Crouch` | 기존 `CatClipBuilder`가 Unity 에디터 코드로 만드는 정적 자세 클립 | 공격 제작에 그대로 사용 불가. 기존 생성 메뉴는 실행하지 않음 |
+
+조사한 팩 전체에 고양이 앞발 공격으로 재사용할 수 있는 클립은 없다. 신규 제작 범위는 오른쪽 앞발의 준비·후려치기·복귀 한 동작이다. 기본 0.25초 반복 주기에 맞추는 것은 다음 제작 단계의 목표이며 구현·품질 확인 완료가 아니다.
+
+#### 관찰: 원본 대응과 앞발
+
+- Cat 원본 후보 SHA-256: `e9836027dc8591fd2da03e6d8d6575972bc5c7aebaa17a0762b82f7bc37264de`. 오브젝트는 `Cat`(MESH)·`CatArmature`(ARMATURE)이며 둘 다 스케일 1·회전 0이다.
+- Unity `Assets/Models/Cat/Cat.fbx`와 팩 `FBX/Cat.fbx`의 SHA-256은 `24d03762bcbcdf5414516354b0d80c6580a0ffd7b5abe4d8edd26ad7bf7a0db5`로 같다. **두 FBX 파일 내용의 동일성**은 확인됐지만 `.blend`와 FBX의 파일 단위 동일 원본 증명은 아니다.
+- Cat.blend의 본 24개는 Unity Cat.fbx와 이름·부모 구조가 같다: `Bone`, `Bone.001`~`Bone.019`, `IKFrontRight`, `IKFrontLeft`, `IKBackRight`, `IKBackLeft`. 이 근거로 원본 대응을 **유력**으로 판정한다.
+- 오른쪽 앞발은 `Bone.014 → Bone.015 → Bone.016`이며 y=-0.4로 `IKFrontRight`와 같은 쪽이다. 왼쪽은 `Bone.017 → Bone.018 → Bone.019`, y=+0.395다. 두 체인 모두 `Bone/Bone.001` 아래이고 `IKFront*` 본으로도 구동된다.
+- Unity `CatAnimator.controller`는 `Base Layer` 하나에 `Locomotion`·`Jump`·`Squeeze`·`Crouch`가 있다. 파라미터는 `Speed`(Float), `Grounded`·`Narrow`·`Crouch`(Bool), 아바타는 Generic이다. 공격 상태·레이어는 아직 없다.
+- Idle·Walking은 앞발 회전 곡선을 이미 사용하고 Walking은 앞다리 상부 위치 곡선도 사용한다. 공격용 마스크 레이어만으로 자세 충돌이 해결된다고 보장하지 않는다. IK 베이크와 최종 본 바인딩·축·스케일 보존은 후속 제작·연결 단계에서 확인해야 한다.
+
+#### 제작 경로 비교와 사용자 결정
+
+| 경로 | 조사에 따른 판단 | 채택 상태 |
+|---|---|---|
+| A. 팩 클립 직접 재활용 | 대응하는 고양이 공격 클립이 없어 불가 | 미채택 |
+| B. Blender 신규 제작·별도 FBX 내보내기 | 기존 리그를 쓰며 궤적·보간을 조정할 수 있음. IK 베이크·내보내기 대응 확인 필요 | 사용자 채택: Blender 라이브 세션에서 제작 |
+| C. Unity 에디터 코드로 곡선 생성 | 현재 FBX 경로를 쓸 수 있으나 기존 생성기는 정적 자세뿐이므로 새 생성 로직 필요 | 대안으로 기록 |
+
+**사람의 승인 사실**: 사용자는 2026-11-17 오른쪽 앞발을 들어 후려치는 한 가지 동작과 B 경로를 선택했다. 이는 제작 방향 승인으로, 완성 동작의 화면 관찰이나 Unity 회귀 검증 통과를 뜻하지 않는다.
+
+#### Cat 작업 사본과 미확인 항목
+
+작업 사본은 `game-cat-blend/Cat/Cat.blend`이며 원본은 수정하지 않는다. 출처 기록 `game-cat-blend/Cat/PROVENANCE.txt`(2026-11-17 15:12 KST)를 읽어 원본 크기 813,748 bytes와 복사 직후 원본·사본 SHA-256 일치 기록을 확인했다. 해시는 위 Cat 원본 후보 값과 같다. `game-cat-blend/`는 Git 관리 밖이며 이 위키 커밋에 사본이 포함되는 것은 아니다. 복사 직후 기록은 이후 편집 상태를 보증하지 않는다.
+
+**미확인**: `.blend`와 Unity FBX의 기준 자세·스키닝까지 포함한 동일 원본 증명, 공격 Action 제작·내보내기·Unity 적용 결과, 이동·점프·기존 자세와의 혼합 품질은 아직 확인하지 않았다. 동작과 회귀의 사람 확인은 후속 제작·연결 단계에서 수행하며 이번 조사 기록을 통과 근거로 삼지 않는다.
 
 ### 백업·내보내기 기록 권장 항목
 
