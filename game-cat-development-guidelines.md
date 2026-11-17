@@ -41,8 +41,75 @@
 3. 활성 GameObject에 `AimHealthDisplay`를 붙인다. 활성 `CatInteraction`을 자동 탐색하므로 별도 인스펙터 참조는 없다. `CatInteraction.eye`에는 조준 카메라를 연결한다. 체력 UI는 공유된 `AimTarget`을 읽고 공격·피격 이벤트를 구독한다. 체력 막대·현재/최대 값, 피격 0.15초 점멸, 파손 후 최대 0.15초 유지, 공격 중 표시와 해제 후 0.1초 잔상을 코드로 구성한다. 대상 전환 시 즉시 교체하며 일반 조준 이탈 시 숨긴다(방금 파손된 대상은 유지 시간 예외).
 4. 리셋 오브젝트에는 Collider·`BreakableObject`·`ResetButton`을 함께 둔다. `ResetButton.Awake`가 `scoreValue`를 인스펙터 값과 무관하게 0으로 강제한다. 자기 파손 이벤트의 중복 요청을 합쳐 다음 프레임 `RoomManager.Instance?.ResetAll()`을 호출하며 비활성화하면 대기 요청을 취소한다. 활성 `RoomManager`와 점수 처리용 `ScoreManager`를 구성해야 한다. `BreakableObject.Start`에서 등록된 리셋 오브젝트 자신도 복원 대상이며 `ResetAll`은 점수를 초기화하지 않는다.
 
-### 기존 씬 영향과 #25 인계
+### 기존 씬 영향과 #25 인계 완료
 
-- `CasualSolo.unity`의 기존 파손 대상 5개에는 제거된 `breakType`·`scratchChannelDuration` YAML이 남아 있다. 현행 C#에는 이 필드가 없다. 기존 씬의 새 `maxHealth` 역직렬화 결과는 에디터에서 확인하지 않았다.
-- 기존 `ResetButton` 오브젝트에는 Transform·MeshFilter·MeshRenderer·BoxCollider·ResetButton만 있고 `BreakableObject`가 없다. 따라서 현재 구성 그대로 실행하면 `ResetButton.Awake`의 `GetComponent<BreakableObject>()`가 null이고 `breakable.scoreValue = 0`에서 `NullReferenceException`이 발생하는 코드 경로다. 이는 Play 관찰 결과가 아니며 `[RequireComponent]` 선언만으로 기존 YAML이 보완됐다고 간주하지 않는다.
-- 실제 씬 배선은 #25의 `CatDen` 구성이 담당한다. 리셋 오브젝트의 두 컴포넌트 구성, 활성 오브젝트의 `AimHealthDisplay`, 물체별 `HitFeedback`, 카메라·관리자 연결을 인계한다. `CasualSolo` 삭제는 #25 마지막 커밋에서 수행한다. #28 단계 7에서는 씬을 수정하거나 삭제하지 않았다.
+#28 단계 7 당시 `CasualSolo`에는 제거된 YAML 필드와 리셋 오브젝트의 `BreakableObject` 누락이 있었다. 이 기록은 당시 정적 검토이며 Play 관찰이 아니다. #25에서 CatDen에 새로 배선했고, Unity `01f41fc`에서 `CasualSolo.unity`와 `.meta`를 삭제했다. 빌드 설정의 유일한 활성 씬은 `Assets/Scenes/CatDen.unity`다. 과거 씬은 Git 이력으로 확인한다.
+
+## CatDen 확인용 씬 (2026-11-17)
+
+개발자가 이동·공격·표시를 반복 확인하는 씬이다. [ADR-015](adr-015-catden을-확인용-진입-씬으로-전환)에 결정과 구현 근거를 기록한다. 구현됨과 검증됨을 구분하며, 검증 상태의 원본은 [ADR-014의 #25 확인 기록](adr-014-검증을-코드-유닛-테스트와-사람-플레이-확인으로-분리)이다.
+
+### 구성과 사용 순서
+
+`Assets/Scenes/CatDen.unity`를 열고 사람이 Play에서 아래 순서로 조작한다. 이는 확인 방법이며 각 세부 항목의 실행 통과를 선언하는 목록은 아니다.
+
+| 스테이션 | 조작·확인 방법 |
+|---|---|
+| 1 시작 (`START`) | 마우스로 시선을 돌리고 WASD로 이동, Shift로 달린다. |
+| 2 오르기 (`CLIMB`) | Space로 계단을 올라 위의 액자를 공격한다. |
+| 3 좁은 틈 (`SQUEEZE`) | C로 웅크려 `CatFlapGap`을 통과한다. 소파 밑 틈은 막혀 있으며 포복 방향은 #35 후속이다. |
+| 4 공격 (`ATTACK`) | 크로스헤어로 대상을 조준하고 좌클릭해 HP 표시와 피격 반응을 본다. |
+| 5 연속 공격 (`HOLD`) | 좌클릭을 홀드해 반복 타격·파손·점수를 확인한다. |
+| 6 리셋 (`RESET`) | 빨간 큐브를 공격해 파손시키고 물체 복원과 점수 유지를 확인한다. |
+
+`AimHealthDisplay`·`RoomManager`·`ScoreManager`는 각각 1개다. `SofaSeat`·`LampWire`·`PictureFrame`·`Remote`·`SofaCushion`·`PlantPot`·`ResetButton`에 `BreakableObject`와 `HitFeedback`이 각각 붙어 있다. 리셋은 HP 1·점수 0이다. 현재 대상 배치에는 흔들림 후보 자식이 없어 흔들림은 생략된다(QA 정적 검토 근거).
+
+### 좌표 평면 격자와 거울
+
+- 바닥·벽의 `WorldGrid.shader`는 월드 좌표 기준이다. **0.4m=1U**, 다섯 칸인 **2m마다 굵은 선**을 그린다. 바닥은 XZ, 벽은 법선에 따라 ZY 또는 XY 평면을 사용한다. 바닥의 숫자 18개는 **미터 좌표**이며 U 개수가 아니다. 원점 축은 X축 빨강·Z축 파랑이다. 숫자 간격의 어긋남은 사람이 수용했으며 정밀 눈금 품질 보증은 아니다. [ADR-017](adr-017-확인용-격자를-월드-좌표로-표시)
+- 동쪽 벽 `Mirror_EastWall`은 자세와 이동을 관찰하는 **개발용 도구**다. 반사 카메라로 전신을 보여 주며 가구용 거울의 제품 사양으로 삼지 않는다. 가구용 방식은 #40에서 별도로 정한다.
+- `MirrorFrame_East`는 충돌체 없는 테두리다. `MirrorBumper_East`는 Renderer 없는 비트리거 BoxCollider이며 두께 0.37이다. 접근 제한은 구현됐지만 Play 적합성은 #41 접시형 충돌 적용 뒤 재확인한다. #38 머리 보정은 채택하지 않았다. [ADR-016](adr-016-개발용-거울과-접근-한계-콜라이더)
+
+### 후속 안건
+
+모든 번호는 [game-cat-unity #25](https://github.com/align-seongjun/game-cat-unity/issues/25)의 후속 이슈다. 아래 내용은 구현 완료를 뜻하지 않는다.
+
+| 이슈 | 후속 내용 |
+|---|---|
+| [#26](https://github.com/align-seongjun/game-cat-unity/issues/26) | 파괴 애니메이션과 Blender 원본·부품 분리 작업 |
+| [#31](https://github.com/align-seongjun/game-cat-unity/issues/31) | 점수 귀속 |
+| [#34](https://github.com/align-seongjun/game-cat-unity/issues/34) | 영어·한국어 문구 |
+| [#35](https://github.com/align-seongjun/game-cat-unity/issues/35) | 포복 |
+| [#36](https://github.com/align-seongjun/game-cat-unity/issues/36) | 점프 단위 |
+| [#37](https://github.com/align-seongjun/game-cat-unity/issues/37) | 충전 점프(#36 선행) |
+| [#38](https://github.com/align-seongjun/game-cat-unity/issues/38) | 머리 관통 보류 |
+| [#40](https://github.com/align-seongjun/game-cat-unity/issues/40) | 가구용 거울 |
+| [#41](https://github.com/align-seongjun/game-cat-unity/issues/41) | 접시형 충돌. 적용 뒤 거울 접근 한계 재확인 |
+
+## Blender 대응과 관리 (2026-11-17)
+
+#26 담당자가 원본을 추적하기 위한 기록이다. 근거는 읽기 전용 조사 `.relay/artifacts/2026-11-10/001448-cat-den-3-development.md`(워크스페이스 기준)와 이번에 전달된 사용자 결정이다. 원본 분리와 관리 작업은 **#25에서 분리 실행하지 않고 #26으로 넘긴다**. 별도 Git 저장소를 만들지 않고 `game-cat-blend/`를 유지한다. 조사 보고서의 `Source/` 분리 경로는 제안일 뿐 확정 구조가 아니다.
+
+### 원본 대응표
+
+가구 후보는 `game-cat-blend/Untitled.blend`다. 조사 당시 크기 114,532 bytes, SHA-256 `0d1e4c895a5e81d8bdbe4953d6e4dbe3e0502e38a3739fec83dbf86b20acc96e`이며 이후 상태를 보증하지 않는다. FBX 경로는 Unity `Assets/Models/` 기준이다.
+
+| FBX | 원본 후보·오브젝트 | 판정 |
+|---|---|---|
+| `Furniture/Sofa.fbx` | `Untitled.blend` / `Sofa` | 대응 추정 |
+| `Furniture/SofaCushion.fbx` | `Untitled.blend` / `SofaCushion` | 대응 추정 |
+| `Furniture/Remote.fbx` | `Untitled.blend` / `Remote` | 대응 추정 |
+| `Furniture/PictureFrame.fbx` | `Untitled.blend` / `PictureFrame` | 대응 추정 |
+| `Furniture/PlantPot.fbx` | `Untitled.blend` / `PlantPot` | 대응 추정 |
+| `Cat/Cat.fbx` | Quaternius `Blends/Cat.blend` 후보 | 원본 미확인. 전달된 유력 후보이나 미확정 |
+
+가구는 오브젝트·메시명과 재질이 대응하지만 내보내기 당시 원본 해시와 정점·UV 비교 자료가 없어 동일 원본이라고 단정하지 않는다. 조사한 `Untitled.blend`에는 Cat이 없다. Cat 후보의 정확한 위치와 원본 동일성은 #26에서 확인해야 한다. 각 가구 내부는 한 메시이며 부품 경계·UV·원점 적합성은 미확인이다. 무손실 자동 분리가 가능하다고 가정하지 않는다.
+
+### 백업·내보내기 기록 권장 항목
+
+아래는 권장안이며 백업 생성이나 복원 검증 완료 기록이 아니다. 조사 도구가 보고한 백업은 없고 외부 백업 존재 여부도 미확인이다.
+
+- 변경 전에 원본과 외부 의존 파일을 보존한다. 상대 경로·바이트 수·SHA-256·백업 시각과 시간대를 기록하고 복사본 해시 일치·복원 가능성을 확인한 뒤 기존 백업을 교체한다.
+- 대응표에 자산 ID, 원본 경로·해시, Collection/Object/Mesh, FBX 경로·해시, Unity `.meta` GUID, 판정·근거를 기록한다. 대응이 확인되기 전에는 기존 파일·메시명을 임의로 바꾸지 않는다.
+- 내보내기마다 Blender·FBX exporter 버전, 선택 대상, 단위·배율, Forward/Up, 변환·모디파이어 적용, 삼각화·법선·스무딩, UV·색상, 재질·텍스처 포함 방식, 리그·애니메이션 범위를 남긴다.
+- 원점 변경 시 조립 기준 변환, 부품 분리 시 재질 슬롯·면 할당과 절단면 UV를 기록한다. 조사에서 관찰한 FBX `UnitScaleFactor=100`, X 회전 약 -90도, Unity `globalScale=1`만으로 내보내기 옵션 전체를 복원하지 않는다.
